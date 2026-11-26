@@ -155,8 +155,8 @@ $createdInvoice = $odoo->create('account.move', [
 	'currency_id' => 3,  //ADJUST TO YOUR INSTANCE
 	'invoice_line_ids' => [
 		[
-			0,
-			'virtual_848',  // what is this?
+			0,  // command: create
+			0,  // ignored when creating (the web client sends a temporary ID like 'virtual_848' here)
 			[
 				// 'sequence' => 10,
 				// 'product_id' => false,
@@ -178,8 +178,8 @@ $createdInvoice = $odoo->create('account.move', [
 				// 'discount' => 0,
 				'tax_ids' => [
 					[
-						6,
-						false,
+						6,  // command: replace all links with these IDs
+						false,  // ignored
 						[366],  //ADJUST TO YOUR INSTANCE. Empty array for no tax. Add entry with integer of tax_id to apply tax.
 					],
 				],
